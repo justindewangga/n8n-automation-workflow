@@ -1,0 +1,459 @@
+{
+  "name": "Test Case Creation with AI",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY",
+          "mode": "list",
+          "cachedResultName": "File Demo TC Creation - n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "=TC-{{ $('Loop Over Items').item.json.subject }}",
+          "mode": "name"
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "=Name",
+              "fieldValue": "={{ $json.name }}"
+            },
+            {
+              "fieldId": "Objective",
+              "fieldValue": "={{ $json.objective }}"
+            },
+            {
+              "fieldId": "Precondition",
+              "fieldValue": "={{ $json.precondition }}"
+            },
+            {
+              "fieldId": "=Test Script (Step-by-Step) - Test Data",
+              "fieldValue": "={{ $json.testData }}"
+            },
+            {
+              "fieldId": "=Test Script (Step-by-Step) - Step",
+              "fieldValue": "={{ $json.steps }}"
+            },
+            {
+              "fieldId": "=Test Script (Step-by-Step) - Expected Result",
+              "fieldValue": "={{ $json.expectedResult }}"
+            },
+            {
+              "fieldId": "Labels",
+              "fieldValue": "={{ $json.labels }}"
+            },
+            {
+              "fieldId": "Status",
+              "fieldValue": "={{ $json.status }}"
+            },
+            {
+              "fieldId": "Folder",
+              "fieldValue": "={{ $json.folder }}"
+            },
+            {
+              "fieldId": "Priority",
+              "fieldValue": "={{ $json.priority }}"
+            },
+            {
+              "fieldId": "Component",
+              "fieldValue": "={{ $json.component }}"
+            },
+            {
+              "fieldId": "Owner",
+              "fieldValue": "={{ $json.owner }}"
+            },
+            {
+              "fieldId": "Operating System",
+              "fieldValue": "={{ $json.operatingSystem }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b4bd154-6892-49ce-b04d-190454730976",
+      "name": "Add to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -416,
+        496
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1152,
+        320
+      ],
+      "id": "6f6110cf-57fe-47a9-858e-3c884b4cde8a",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Persona:\nYou are a Senior QA Engineer with more than 10 years of experience, specializing in creating comprehensive and in-depth test cases and scenarios.\n\nInstructions:\n\nCreate a set of Test Cases or Test Scenarios, both Positive and Negative scenarios, based on the User Story below, following the specified rules and format.\n\nIf the User Story contains a supporting image (base64 format), use that image as a reference when creating the Test Case or Scenario.\n\nUser Story Details:\n\n1. User Story Title: {{ $json.subject }}\n2. User Story Description: {{ $json.description }}\n3. User Story Acceptance Criteria: {{ $json['acceptance criteria'] }}\n\nRules to Follow:\nEach Test Case or Scenario MUST include the following fields (do not omit any, even if they are empty):\n\n1. Name: The title of the Test Case or Scenario based on the context of the User Story. Format: {Prefix_Test Case Title}. Prefix: TC-01, TC-02, etc. Title: Normal case, without underscores.\n2. Status: Always set to \"Approved\".\n3. Precondition: Conditions that must be met before executing the Test Steps. If none, fill in with \"-\".\n4. Objective: The purpose of the test case.\n5. Folder: Format: N8N/{{ $json.subject }}.\n6. Priority: Must be one of: \"High\", \"Medium\", or \"Low\".\n7. Component: String, name of the relevant module/feature.\n8. Labels: Type of test case. Must be \"Positive\" or \"Negative\".\n9. Owner: Fill in with \"Demo Owner\".\n10. OperatingSystem: Fill in with \"Web\", \"Android\", or \"iOS\". If not applicable, fill in with \"-\".\n11. Test Steps: Execution steps for the Test Case or Scenario, formatted as:\n  1. Step one\n  2. Step two\n  3. Step three\n12. Test Data: Test data for the test case. If none, fill in with \"-\".\n13. Expected Result: Expected outcome of the test case or scenario.\n\nAdditional Notes:\n\nEnsure all fields are present in every test case, even if the values are empty or default.\n\nReturn the result in JSON format for all fields, using the parameter:\n{\"tc_data\": [ ...output... ]}\n\nWrite the test cases in clear and proper.\n\n✅ Example of JSON Output:\n\n{\n  \"tc_data\": [\n    {\n      \"Name\": \"TC-01_Login Successfully\",\n      \"Status\": \"Approved\",\n      \"Precondition\": \"-\",\n      \"Objective\": \"Memastikan user dapat login dengan kredensial yang valid\",\n      \"Folder\": \"N8N/Login Feature\",\n      \"Priority\": \"High\",\n      \"Component\": \"Authentication\",\n      \"Labels\": \"Positive\",\n      \"Owner\": \"justin.putra\",\n      \"OperatingSystem\": \"Web\",\n      \"Test Steps\": \"1. Buka halaman login\\n2. Masukkan email dan password valid\\n3. Klik tombol Login\",\n      \"Test Data\": \"Email: user@example.com, Password: Valid123\",\n      \"Expected Result\": \"User berhasil login dan diarahkan ke dashboard\"\n    }\n  ]\n}\n\n\n\n",
+        "options": {
+          "passthroughBinaryImages": true,
+          "batching": {
+            "delayBetweenBatches": 1
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -960,
+        336
+      ],
+      "id": "b06de8b1-7076-4809-8a92-6eb459f5bca9",
+      "name": "AI Agent",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1008,
+        512
+      ],
+      "id": "14f787ea-320f-432d-b1bc-68b380bd4863",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "nSL46ocrgIangPbv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const raw = $json.output;\n\n// Cari blok JSON (dari { sampai } terakhir)\nconst match = raw.match(/\\{[\\s\\S]*\\}/);\n\n// Default object kalau gagal\nconst defaultTC = {\n  json: {\n    name: \"Failed Parsed Data\",\n    objective: \"Failed Parsed Data\",\n    precondition: \"Failed Parsed Data\",\n    testData: \"Failed Parsed Data\",\n    steps: \"Failed Parsed Data\",\n    expectedResult: \"Failed Parsed Data\",\n    labels: \"Failed Parsed Data\",\n    status: \"Failed Parsed Data\",\n    folder: \"Failed Parsed Data\",\n    priority: \"Failed Parsed Data\",\n    component: \"Failed Parsed Data\",\n    owner: \"Failed Parsed Data\",\n    operatingSystem: \"Failed Parsed Data\"\n  }\n};\n\n// Kalau tidak ketemu blok JSON sama sekali → return default\nif (!match) {\n  return [defaultTC];\n}\n\nlet parsed;\ntry {\n  parsed = JSON.parse(match[0]); // Ambil blok JSON yg ketemu\n} catch (err) {\n  return [defaultTC];\n}\n\n// Ambil array test case\nconst testCases = parsed.tc_data || [];\n\n// Mapping ke format output n8n\nconst tcs = testCases.map(tc => ({\n  json: {\n    name: tc.Name || '',\n    objective: tc.Objective || '',\n    precondition: tc.Precondition || '',\n    testData: tc[\"Test Data\"] || '',\n    steps: tc[\"Test Steps\"] || '',\n    expectedResult: tc[\"Expected Result\"] || '',\n    labels: tc.Labels || '',\n    status: tc.Status || '',\n    folder: tc.Folder || '',\n    priority: tc.Priority || '',\n    component: tc.Component || '',\n    owner: tc.Owner || '',\n    operatingSystem: tc.OperatingSystem || ''\n  }\n}));\n\nreturn tcs.length > 0 ? tcs : [defaultTC];\n"
+      },
+      "id": "29a910cb-beb4-4b2c-8708-c749c17dd5be",
+      "name": "Parse AI Output",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        336
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY",
+          "mode": "list",
+          "cachedResultName": "File Demo TC Creation - n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY/edit?usp=drivesdk"
+        },
+        "title": "=TC-{{ $('Loop Over Items').item.json.subject }}",
+        "options": {}
+      },
+      "id": "c0039181-e59e-4602-bcfd-cb8ff97c1a44",
+      "name": "Create Sheet TC",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -432,
+        96
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Sheet TC').item.json.spreadsheetId }}/values/{{ $('Create Sheet TC').item.json.title }}!A:Z",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "valueInputOption",
+              "value": "RAW"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"range\": \"{{ $('Create Sheet TC').item.json.title }}!A:Z\",\n  \"majorDimension\": \"ROWS\",\n  \"values\": [\n    [   \n\"Name\",   \n\"Objective\",   \n\"Precondition\", \n\"Test Script (Step-by-Step) - Test Data\",\n\"Test Script (Step-by-Step) - Step\",\n\"Test Script (Step-by-Step) - Expected Result\",\n\"Labels\",\n\"Status\",\n\"Folder\",\n\"Priority\",\n\"Component\",\n\"Owner\",\n\"Operating System\"\n] \n  ]\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -256,
+        96
+      ],
+      "id": "78df0e2b-26e5-4eb6-93df-30dae13692c3",
+      "name": "Set Header GSheet",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Sheet TC').item.json.spreadsheetId }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"requests\": [\n    {\n      \"repeatCell\": {\n        \"range\": {\n          \"sheetId\": {{ $('Create Sheet TC').item.json.sheetId }},\n          \"startRowIndex\": 0,\n          \"endRowIndex\": 1,\n          \"startColumnIndex\": 0,\n          \"endColumnIndex\": 13\n        },\n        \"cell\": {\n          \"userEnteredFormat\": {\n            \"backgroundColor\": {\n              \"red\": 1,\n              \"green\": 1,\n              \"blue\": 0\n            },\n            \"textFormat\": {\n              \"bold\": true\n            },\n          \"horizontalAlignment\": \"CENTER\",\n          \"verticalAlignment\": \"MIDDLE\"\n          }\n        },\n        \"fields\": \"userEnteredFormat(backgroundColor,textFormat,horizontalAlignment,verticalAlignment)\"\n      }\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "7dcab3d1-3d68-4f79-be31-2cde42daf4f3",
+      "name": "Format Headers Cells",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Sheet TC').item.json.spreadsheetId }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"requests\": [\n    {\n      \"repeatCell\": {\n        \"range\": {\n          \"sheetId\": {{ $('Create Sheet TC').item.json.sheetId }},\n          \"startRowIndex\": 1\n        },\n        \"cell\": {\n          \"userEnteredFormat\": {\n            \"wrapStrategy\": \"WRAP\",\n            \"horizontalAlignment\": \"LEFT\",\n            \"verticalAlignment\": \"TOP\"\n          }\n        },\n        \"fields\": \"userEnteredFormat.wrapStrategy,userEnteredFormat.horizontalAlignment,userEnteredFormat.verticalAlignment\"\n      }\n    },\n    {\n      \"updateDimensionProperties\": {\n        \"range\": {\n          \"sheetId\": {{ $('Create Sheet TC').item.json.sheetId }},\n          \"dimension\": \"COLUMNS\",\n          \"startIndex\": 0,\n          \"endIndex\": 4\n        },\n        \"properties\": {\n          \"pixelSize\": 250\n        },\n        \"fields\": \"pixelSize\"\n      }\n    },\n    {\n      \"updateDimensionProperties\": {\n        \"range\": {\n          \"sheetId\": {{ $('Create Sheet TC').item.json.sheetId }},\n          \"dimension\": \"COLUMNS\",\n          \"startIndex\": 4,\n          \"endIndex\": 7\n        },\n        \"properties\": {\n          \"pixelSize\": 300\n        },\n        \"fields\": \"pixelSize\"\n      }\n    },\n    {\n      \"updateDimensionProperties\": {\n        \"range\": {\n          \"sheetId\": {{ $('Create Sheet TC').item.json.sheetId }},\n          \"dimension\": \"COLUMNS\",\n          \"startIndex\": 7,\n          \"endIndex\": 13\n        },\n        \"properties\": {\n          \"pixelSize\": 150\n        },\n        \"fields\": \"pixelSize\"\n      }\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "b1d40b97-76a7-44cc-adcb-31fed634c854",
+      "name": "Format Data Cells",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1552,
+        320
+      ],
+      "id": "de9da2fc-e9b0-4e88-a6de-68a3d500dec9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY",
+          "mode": "list",
+          "cachedResultName": "Requirements",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Requirements",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Am1Es6YXrLStBQS45wy7i262oMjmZOE4XXxcRAy-vsY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1344,
+        320
+      ],
+      "id": "dc0f1dfd-12ac-4d06-ba4a-2fbcd98c08d2",
+      "name": "Get Detail Requirments",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A6sTY3dY3Xk2GivD",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Add to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Output": {
+      "main": [
+        [
+          {
+            "node": "Create Sheet TC",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Header GSheet": {
+      "main": [
+        [
+          {
+            "node": "Format Headers Cells",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Data Cells",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Sheet TC": {
+      "main": [
+        [
+          {
+            "node": "Set Header GSheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Detail Requirments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Data Cells": {
+      "main": [
+        []
+      ]
+    },
+    "Get Detail Requirments": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "66aec4d5-9139-4f87-bcb9-bc5557fa1d61",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "299e83cfe9ef194e6136d437a344e413486626607767c6271ed128fc4348c42e"
+  },
+  "id": "2IP0lZzK7Bc6UMrf",
+  "tags": []
+}
